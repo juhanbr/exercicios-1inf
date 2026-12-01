@@ -1,15 +1,16 @@
 const prompt = require("prompt-sync")()
 
-const produto = {
-  nome: prompt("Nome do produto: "),
-  preco: Number(prompt("Preço: ")),
-  estoque: Number(prompt("Estoque: "))
+function calcularFrete(subtotal) {
+  if (subtotal >= 80) {
+    return 0
+  }
+
+  return 10
 }
 
-const aumento = Number(prompt("Aumento no preço: "))
+const subtotal = Number(prompt("Subtotal do pedido: "))
+const frete = calcularFrete(subtotal)
 
-produto.preco = produto.preco + aumento
+console.log(frete)
 
-console.log(produto)
-
-module.exports = produto
+module.exports = frete
