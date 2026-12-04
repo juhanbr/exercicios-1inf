@@ -1,16 +1,22 @@
 const prompt = require("prompt-sync")()
- 
-const produto = {
-    nome: prompt("Nome do produto: "),
-    preco: Number(prompt("Preço: ")),
-    estoque: Number(prompt("Estoque: "))
+
+const quantidade = Number(prompt("Quantas vendas? "))
+
+const vendasDaSemana = []
+
+for (let i = 1; i <= quantidade; i++) {
+  const venda = Number(prompt(`Venda ${i}: `))
+  vendasDaSemana.push(venda)
 }
- 
-const aumento = Number(prompt("Aumento no preço: "))
- 
-produto.preco = produto.preco + aumento
- 
-console.log(produto.preco)
- 
-module.exports = produto
- 
+
+let menorVenda = vendasDaSemana[0]
+
+for (let i = 0; i < vendasDaSemana.length; i++) {
+  if (vendasDaSemana[i] < menorVenda) {
+    menorVenda = vendasDaSemana[i]
+  }
+}
+
+console.log(menorVenda)
+
+module.exports = menorVenda
